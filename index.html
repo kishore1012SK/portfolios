@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kishore's Professional Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard-bg"></div>
+  <div class="dashboard-container">
+    <nav class="sidebar">
+      <div class="profile-section">
+        <img src="myphoto.jpg" alt="Avatar" class="avatar">
+        <h2>Kishore</h2>
+        <p>Web Developer</p>
+      </div>
+      <ul>
+        <li class="active"><a href="#"><i class="fa fa-home"></i> Overview</a></li>
+        <li><a href="#"><i class="fa fa-chart-bar"></i> Analytics</a></li>
+        <li><a href="#"><i class="fa fa-folder-open"></i> Projects</a></li>
+        <li><a href="#"><i class="fa fa-cog"></i> Settings</a></li>
+      </ul>
+    </nav>
+    <div class="main-content">
+      <div class="dashboard-header">
+        <h1>Welcome, Kishore!</h1>
+        <button class="logout-btn"><i class="fa fa-sign-out-alt"></i> Logout</button>
+      </div>
+      <div class="dashboard-cards">
+        <div class="card card-users">
+          <i class="fa fa-users card-icon"></i>
+          <h3>Users</h3>
+          <div class="card-value">1,245</div>
+          <div class="card-desc">Active this month</div>
+        </div>
+        <div class="card card-revenue">
+          <i class="fa fa-dollar-sign card-icon"></i>
+          <h3>Revenue</h3>
+          <div class="card-value">$8,430</div>
+          <div class="card-desc">This month</div>
+        </div>
+        <div class="card card-projects">
+          <i class="fa fa-briefcase card-icon"></i>
+          <h3>Projects</h3>
+          <div class="card-value">23</div>
+          <div class="card-desc">Ongoing</div>
+        </div>
+      </div>
+      <div class="dashboard-charts">
+        <canvas id="myChart" height="80"></canvas>
+      </div>
+      <section class="about-section">
+        <h2>About Me</h2>
+        <p>I love building web projects and learning new technologies.</p>
+      </section>
+      <section class="skills-section">
+        <h2>Skills</h2>
+        <div class="skills-list">
+          <span class="skill-badge">HTML</span>
+          <span class="skill-badge">CSS</span>
+          <span class="skill-badge">JavaScript</span>
+          <span class="skill-badge">React</span>
+        </div>
+      </section>
+      <section class="projects-section">
+        <h2>Projects</h2>
+        <div class="project-card">Portfolio Website</div>
+        <div class="project-card">E-commerce Dashboard</div>
+        <div class="project-card">Blog Platform</div>
+      </section>
+      <section class="contact-section">
+        <h2>Contact</h2>
+        <p><i class="fa fa-envelope"></i> yourmail@example.com</p>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2025 Kishore Ram</p>
+  </footer>
+  <script>
+    // Chart.js example
+    const ctx = document.getElementById('myChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Users',
+          data: [200, 400, 600, 800, 1200, 1245],
+          borderColor: '#ff6600',
+          backgroundColor: 'rgba(255,102,0,0.1)',
+          tension: 0.4,
+          fill: true,
+          pointRadius: 5,
+          pointBackgroundColor: '#ff6600'
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
